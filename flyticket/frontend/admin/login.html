@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-box">
+            <h2>Admin Login</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <p id="errorMsg" class="error"></p>
+            <button onclick="login()">Login</button>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="../index.html"
+                    style="text-decoration: none; color: var(--muted); font-size: 0.85rem; font-weight: 500;">
+                    ← Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+    <script>
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            // Alanlar boşsa hemen uyar
+            if (!username || !password) {
+                errorMsg.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            try {
+                const res = await fetch('http://localhost:5000/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    // Başarılı giriş
+                    localStorage.setItem('adminToken', data.token);
+                    console.log("Login successful, redirecting...");
+                    window.location.href = 'dashboard.html';
+                } else {
+                    // Backend'den dönen hata mesajı (401 vb.)
+                    errorMsg.textContent = data.error || "Login failed.";
+                }
+            } catch (err) {
+                // Sunucuya ulaşılamama durumu
+                console.error("Hata:", err);
+                errorMsg.textContent = "Could not connect to the server. Is the backend running?";
+            }
+        }
+    </script>
+</body>
+
+</html>

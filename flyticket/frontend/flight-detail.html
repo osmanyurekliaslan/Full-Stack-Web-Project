@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FlyTicket - Book Ticket</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">✈ FlyTicket</a>
+    </nav>
+
+    <div class="container">
+
+        <div style="margin-bottom: 20px;">
+            <a href="index.html" style="text-decoration: none; color: #1a73e8; font-weight: 600; font-size: 1rem;">
+                ← Back to Home
+            </a>
+        </div>
+
+        <div id="flightInfo" class="flight-detail-card"></div>
+
+        <div id="seatMapContainer" class="seat-map-container" style="display: none;">
+            <div class="seat-map-header">
+                <h3>Seal Selection</h3>
+                <p>Please select a seat for your flight (Front of the plane)</p>
+            </div>
+
+            <div class="seat-legend">
+                <div class="legend-item">
+                    <div class="legend-box available"></div> Available
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box selected"></div> Selected
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box occupied"></div> Occupied
+                </div>
+            </div>
+
+            <div class="plane-fuselage">
+                <div id="seatGrid" class="seat-grid">
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-form">
+            <h2>Passenger Information</h2>
+            <p id="selectedSeatInfo" style="color: #ff6d00; font-weight: bold; margin-bottom: 10px;">You haven't
+                selected a seat yet.</p>
+            <input type="text" id="name" placeholder="Ad">
+            <input type="text" id="surname" placeholder="Soyad">
+            <input type="email" id="email" placeholder="E-posta">
+            <p id="errorMsg" class="error"></p>
+            <button onclick="bookTicket()">✅ Book Ticket</button>
+        </div>
+    </div>
+
+    <script src="js/booking.js"></script>
+</body>
+
+</html>

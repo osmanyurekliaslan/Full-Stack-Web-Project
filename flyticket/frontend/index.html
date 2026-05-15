@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyTicket - Search Flights</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">✈ FlyTicket</div>
+        <a href="admin/login.html" class="btn-admin">Admin Panel</a>
+    </nav>
+
+    <div class="hero">
+        <h1>Find Your Dream Flight</h1>
+        <div class="search-box">
+            <select id="fromCity">
+                <option value="">From</option>
+            </select>
+            <select id="toCity">
+                <option value="">To</option>
+            </select>
+            <input type="date" id="flightDate">
+            <button onclick="searchFlights()">🔍 Search Flights</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="results" class="flight-list"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
